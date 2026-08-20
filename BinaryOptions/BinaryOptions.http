@@ -1,0 +1,6 @@
+@BinaryOptions_HostAddress = http://localhost:5278
+
+GET {{BinaryOptions_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
