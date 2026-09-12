@@ -12,5 +12,10 @@ namespace Infrastructure.Persistence
         public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) :
             base(options)
         { }
+
+        protected ApplicationDbContext()
+        {
+            
+        }
     }
 }

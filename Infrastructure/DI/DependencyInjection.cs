@@ -1,12 +1,10 @@
 ﻿using Infrastructure.Persistence;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using System;
-using System.Collections.Generic;
-using System.Reflection.Metadata.Ecma335;
-using System.Text;
+using Microsoft.AspNetCore.Routing;
 
 namespace Infrastructure.DI
 {
@@ -16,12 +14,18 @@ namespace Infrastructure.DI
         {
             services.AddDbContext<ApplicationDbContext>(options =>
                      options.UseSqlServer(configuration.GetConnectionString("DefaultConnection")));
-
             services.AddIdentityApiEndpoints<IdentityUser>()
                     .AddEntityFrameworkStores<ApplicationDbContext>();
 
 
             return services;
+        }
+
+        public static IEndpointRouteBuilder AddIdentityEndpoints(this IEndpointRouteBuilder builder)
+        {
+            builder.MapIdentityApi<IdentityUser>();
+
+            return builder;
         }
 
 
